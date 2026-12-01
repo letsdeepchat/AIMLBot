@@ -7,7 +7,7 @@ COPY frontend/ ./
 RUN npm run build
 
 # ---- API, worker and MLflow server share this image -------------------------
-FROM python:3.12-slim
+FROM python:3.15-slim
 # libgomp1: OpenMP runtime LightGBM needs
 RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
